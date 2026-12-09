@@ -89,6 +89,9 @@ for css in ('font-size: 36pt', 'font-weight: 300', 'font-style: italic', 'letter
     assert css in document_text, css
 assert re.search(r'<letmeout-frame\b[^>]*><svg', document_text) and '<image ' in document_text
 assert 'font-size' not in re.search(r'<svg.*?</svg>', document_text).group(), "HTML styles leaked into a native frame"
+# `v` ends a paragraph, as in paged output, so the text on both sides stays in paragraphs.
+assert re.search(r'<p><span[^>]*>Panel label</span></p></letmeout-par><div [^>]*class="letmeout-v"[^>]*></div><letmeout-par[^>]*><p>Panel body.</p>',
+                 document_text), "vertical space merged the surrounding paragraphs"
 for fmt in ("pdf", "png", "svg"):
     expected, _ = compile_source(document_fixture, "document-adapters-original", fmt)
     actual, _ = compile_source(NATIVE_IMPORT + document_fixture, "document-adapters", fmt)
