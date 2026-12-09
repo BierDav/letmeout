@@ -24,11 +24,17 @@
 }
 
 // A weak space is a collapsing margin, as weak spacing collapses in Typst.
+// `v` is block-level: it ends the paragraph before it, also without a parbreak.
+// Typst's HTML export groups a bare `html.elem` with the surrounding text, so the
+// text around it would lose its paragraphs and their spacing. Paragraph breaks
+// keep the grouping of paged output, without a block that `set block` would style.
 #let v-rule(it) = {
   if type(it.amount) == fraction { return none }
   let negative = type(it.amount) == length and it.amount.to-absolute() < 0pt
   let property = if it.weak or negative { "margin-top: " } else { "height: " }
+  parbreak()
   div("letmeout-v", (property + size(it.amount),), [], hidden: true, attrs: (data-weak: repr(it.weak)))
+  parbreak()
 }
 
 // Block content needs a `div`; a `span` around it would break the paragraph structure.
