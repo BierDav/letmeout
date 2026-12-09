@@ -152,6 +152,9 @@
   const weak = ['Weak first', 'Weak second'].map(t => [...document.querySelectorAll('p')].find(e => e.textContent === t));
   check('Weak space collapses with the larger adjacent paragraph spacing', Math.abs(
     weak[1].getBoundingClientRect().top - weak[0].getBoundingClientRect().bottom - 16) < 1);
+  const panel = ['Panel label', 'Panel body.'].map(t => [...document.querySelectorAll('p')].find(e => e.textContent === t));
+  check('Vertical space between unbroken paragraphs adds to paragraph spacing', Math.abs(
+    panel[1].getBoundingClientRect().top - panel[0].getBoundingClientRect().bottom - 40 / 3) < 1);
   const shorthand = textBlock('Spacing shorthand').closest('.letmeout-block');
   check('Block spacing shorthand resolves both edges', shorthand.style.getPropertyValue('--letmeout-above') === '5pt' &&
     shorthand.style.getPropertyValue('--letmeout-below') === '5pt');

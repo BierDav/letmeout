@@ -125,6 +125,15 @@
   #v(3pt, weak: true)
   #par(spacing: 4pt)[Weak second]
 ]
+// `v` is block-level: the text around it forms paragraphs without a parbreak,
+// as in a tinted panel with a small label above its body.
+#block(fill: luma(240), inset: 8pt, clip: true)[
+  #set par(spacing: 9pt)
+  #set block(spacing: 20pt)
+  #text(size: 8pt)[Panel label]
+  #v(1pt)
+  Panel body.
+]
 #block(spacing: 5pt)[Spacing shorthand]
 #block(above: 2%, below: 1em)[Relative spacing]
 
