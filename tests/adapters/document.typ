@@ -129,6 +129,7 @@
 // as in a tinted panel with a small label above its body.
 #block(fill: luma(240), inset: 8pt, clip: true)[
   #set par(spacing: 9pt)
+  #set block(spacing: 20pt)
   #text(size: 8pt)[Panel label]
   #v(1pt)
   Panel body.
